@@ -6,6 +6,10 @@ import com.facebook.react.ReactApplication
 import com.facebook.react.ReactHost
 import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import io.branch.rnbranch.RNBranchModule;
+import io.branch.rnbranch.*
+import io.branch.referral.Branch
+import io.branch.referral.BranchLogger
 
 class MainApplication : Application(), ReactApplication {
 
@@ -23,5 +27,11 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     loadReactNative(this)
+     RNBranchModule.enableLogging();
+	
+    // Adjust the desired log level (Android SDK versions v5.12.0+ only)
+    Branch.enableLogging(BranchLogger.BranchLogLevel.VERBOSE)
+
+    RNBranchModule.getAutoInstance(this);
   }
 }

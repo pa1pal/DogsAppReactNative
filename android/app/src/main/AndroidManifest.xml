@@ -22,6 +22,49 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
+
+        <intent-filter>
+             <data android:scheme="dogsapp" android:host="open" />
+             <action android:name="android.intent.action.VIEW" />
+             <category android:name="android.intent.category.DEFAULT" />
+             <category android:name="android.intent.category.BROWSABLE" />
+             </intent-filter>
+
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="pawanpal1.test-app.link"
+                    android:scheme="https" />
+                <data android:scheme="https" />
+                <data android:host="pawanpal1.app.link" />
+                <data
+                    android:host="pawan.devishetty.in"
+                    android:scheme="https" />
+
+                <!-- example-alternate domain is required for App Links when the Journeys/Web SDK and Deepviews are used inside your website. -->
+            </intent-filter>
+
+
       </activity>
+
+       <meta-data
+            android:name="io.branch.sdk.BranchKey"
+            android:value="key_live_bj83Q6QO9pTz2Fx5dYYrNndprBea9sn3" />
+
+        <!-- <meta-data android:name="io.branch.sdk.BranchKey" android:value="key_live_ll8htuvVfDv3ZbWy4mmAjeckDAcBgz08" /> -->
+        <!-- Branch testing (TestMode "true" to simulate fresh installs on dev environme˳nt) -->
+        <meta-data
+            android:name="io.branch.sdk.BranchKey.test"
+            android:value="key_test_pnW9O9JM8eRsWEs4g0ZCTnlkqxhhYwCa" />
+        <meta-data
+            android:name="io.branch.sdk.TestMode"
+            android:value="false" />
+            
+
     </application>
+   
 </manifest>
